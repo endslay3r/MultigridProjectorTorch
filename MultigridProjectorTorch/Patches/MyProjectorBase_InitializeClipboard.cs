@@ -26,7 +26,7 @@ namespace MultigridProjectorServer.Patches
             {
                 // Find the multigrid projection, fall back to the default implementation if this projector is not handled by the plugin
                 if (!MultigridProjection.TryFindProjectionByProjector(projector, out var projection))
-                    return true;
+                    return ProjectionLimits.TryReserve(projector);
 
                 projection.InitializeClipboard();
             }

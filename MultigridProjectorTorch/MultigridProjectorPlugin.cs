@@ -59,7 +59,8 @@ namespace MultigridProjectorServer
             // so config delivery problems can be diagnosed from the server log alone
             MultigridProjection.SetPreviewBlockVisuals = Config.SetPreviewBlockVisuals;
             MultigridProjection.AllowProjectionInVoxels = Config.AllowProjectionInVoxels;
-            PluginLog.Info($"Config loaded from {configPath}: SetPreviewBlockVisuals={Config.SetPreviewBlockVisuals}; AllowProjectionInVoxels={Config.AllowProjectionInVoxels}");
+            MultigridProjection.ProjectionPcuLimitPercent = Config.ProjectionPcuLimitPercent;
+            PluginLog.Info($"Config loaded from {configPath}: SetPreviewBlockVisuals={Config.SetPreviewBlockVisuals}; AllowProjectionInVoxels={Config.AllowProjectionInVoxels}; ProjectionPcuLimitPercent={Config.ProjectionPcuLimitPercent}");
 
             var isOldDotNetFramework = Environment.Version.Major < 5;
             if (isOldDotNetFramework && !WineDetector.IsRunningInWineOrProton())
@@ -89,6 +90,7 @@ namespace MultigridProjectorServer
             // FIXME: Hacking the config there, replace with proper plugin config
             MultigridProjection.SetPreviewBlockVisuals = Config.SetPreviewBlockVisuals;
             MultigridProjection.AllowProjectionInVoxels = Config.AllowProjectionInVoxels;
+            MultigridProjection.ProjectionPcuLimitPercent = Config.ProjectionPcuLimitPercent;
         }
 
         private void SessionStateChanged(ITorchSession session, TorchSessionState newstate)
@@ -102,6 +104,7 @@ namespace MultigridProjectorServer
                     // FIXME: Hacking the config there, replace with proper plugin config
                     MultigridProjection.SetPreviewBlockVisuals = Config.SetPreviewBlockVisuals;
                     MultigridProjection.AllowProjectionInVoxels = Config.AllowProjectionInVoxels;
+                    MultigridProjection.ProjectionPcuLimitPercent = Config.ProjectionPcuLimitPercent;
 
                     mgpSession = new MultigridProjectorSession();
                     break;

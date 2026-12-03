@@ -86,6 +86,10 @@ namespace MultigridProjector.Logic
         // used only on client side if block highlighting is enabled for the projector
         // ReSharper disable once UnassignedField.Global
         public bool CheckHavokIntersections;
+
+        // Limit on the PCU of the projections a player may load, in percent of the player's PCU limit.
+        // 0 turns it off. Set from the plugin config during initialization.
+        public static int ProjectionPcuLimitPercent = 0;
         
         // Speed up the grid scan if block highlighting is enabled (it happens only on client side)
         private int UpdateCooldownTime => CheckHavokIntersections ? 200 : 2000; // ms
@@ -254,6 +258,8 @@ namespace MultigridProjector.Logic
         {
             using (Projections.Write())
                 Projections.Remove(Projector.EntityId);
+
+            ProjectionLimits.Release(Projector);
 
             if (!Initialized)
                 return;

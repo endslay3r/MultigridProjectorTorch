@@ -37,30 +37,17 @@ namespace MultigridProjectorServer
             }
         }
 
-#if INCOMPLETE_UNTESTED
-        private bool _blockLimit;
-        [Display(Description = "Enforce player block limit", Name = "Block limit", Order = 2)]
-        public bool BlockLimit
-        {
-            get => _blockLimit;
-            set
-            {
-                _blockLimit = value;
-                OnPropertyChanged(nameof(BlockLimit));
-            }
-        }
+        private int _projectionPcuLimitPercent;
 
-        private bool _pcuLimit;
-        [Display(Description = "Enforce player PCU limit", Name = "PCU limit", Order = 2)]
-        public bool PcuLimit
+        [Display(Description = "Limit on the PCU of the projections a player may load, in percent of the player's PCU limit. 0 turns it off.", Name = "Projection PCU limit percent", Order = 3, GroupName = "Compatibility")]
+        public int ProjectionPcuLimitPercent
         {
-            get => _pcuLimit;
+            get => _projectionPcuLimitPercent;
             set
             {
-                _pcuLimit = value;
-                OnPropertyChanged(nameof(PcuLimit));
+                _projectionPcuLimitPercent = value;
+                OnPropertyChanged(nameof(ProjectionPcuLimitPercent));
             }
         }
-#endif
     }
 }

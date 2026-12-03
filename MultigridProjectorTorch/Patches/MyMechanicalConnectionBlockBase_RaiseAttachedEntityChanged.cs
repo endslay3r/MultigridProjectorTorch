@@ -8,7 +8,7 @@ using Torch.Managers.PatchManager;
 namespace MultigridProjectorServer.Patches
 {
     [PatchShim]
-    [EnsureOriginalTorch(typeof(MyMechanicalConnectionBlockBase), "RaiseAttachedEntityChanged", null,"f0a1b3d3")]
+    [EnsureOriginalTorch(typeof(MyMechanicalConnectionBlockBase), "RaiseAttachedEntityChanged", null,"f0a1b3d3", "2a7bb46e")]
     // ReSharper disable once InconsistentNaming
     // ReSharper disable once UnusedType.Global
     public static class MyMechanicalConnectionBlockBase_RaiseAttachedEntityChanged
