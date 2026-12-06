@@ -36,9 +36,16 @@ namespace MultigridProjectorServer.Patches
                     return true;
 
                 var sender = MyEventContext.Current.Sender.Value;
-                BuildRequests.NoteRpc(sender, owner, builtBy);
-                if (!BuildRequests.IsRpcAllowed(sender, builder, builtBy))
-                    return false;
+
+                // RPC validation only applies to client RPCs. Server-local calls (e.g. ToolCore welders)
+                // bypass these checks - MGP's own Build patches pass the subgrid index in builtBy,
+                // and the server has already validated the request internally.
+                if (!MyEventContext.Current.IsLocallyInvoked)
+                {
+                    BuildRequests.NoteRpc(sender, owner, builtBy);
+                    if (!BuildRequests.IsRpcAllowed(sender, builder, builtBy))
+                        return false;
+                }
 
                 // We use the builtBy field to pass the subgrid index
                 projection.BuildInternal(cubeBlockPosition, owner, builder, requestInstant, builtBy);

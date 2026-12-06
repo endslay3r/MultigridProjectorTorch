@@ -2451,7 +2451,10 @@ System.NullReferenceException: Object reference not set to an instance of an obj
             if (!MyEntities.TryGetEntityById(builder, out var entity))
                 return false;
 
-            if (MyEventContext.Current.IsLocallyInvoked && entity is MyCubeBlock && !(entity is IMyShipWelder))
+            // Allow block builders (e.g. ToolCore welders) regardless of invocation context.
+            // A client can't send a request with a block as the builder; only the server does this,
+            // and the server has already taken the component out of the tool.
+            if (entity is MyCubeBlock && !(entity is IMyShipWelder))
                 return true;
 
             if (!(entity is MyCharacter || entity is IMyShipWelder))

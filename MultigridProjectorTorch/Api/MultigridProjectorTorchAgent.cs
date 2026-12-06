@@ -15,7 +15,7 @@ namespace MultigridProjector.Api
     // ReSharper disable once UnusedType.Global
     public class MultigridProjectorTorchAgent : IMultigridProjectorApi
     {
-        public static readonly Guid PluginId = new Guid("d9359ba0-9a69-41c3-971d-eb5170adb97e");
+        public static readonly Guid PluginId = new Guid("B98CA185-951D-4180-A0DE-FA4F187890EF");
         public readonly ITorchPlugin Plugin;
         public readonly object Api;
 
