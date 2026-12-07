@@ -2449,20 +2449,31 @@ System.NullReferenceException: Object reference not set to an instance of an obj
         private static bool BuilderHoldsFirstComponent(long builder, MyCubeBlockDefinition definition)
         {
             if (!MyEntities.TryGetEntityById(builder, out var entity))
+            {
+                PluginLog.Info($"[MGP] BuilderHoldsFirstComponent: builder={builder} entity not found");
                 return false;
+            }
 
             // Allow block builders (e.g. ToolCore welders) regardless of invocation context.
             // A client can't send a request with a block as the builder; only the server does this,
             // and the server has already taken the component out of the tool.
             if (entity is MyCubeBlock && !(entity is IMyShipWelder))
+            {
+                PluginLog.Info($"[MGP] BuilderHoldsFirstComponent: builder={builder} is block builder (ToolCore welder), passing");
                 return true;
+            }
 
             if (!(entity is MyCharacter || entity is IMyShipWelder))
+            {
+                PluginLog.Info($"[MGP] BuilderHoldsFirstComponent: builder={builder} is neither character nor ship welder, refusing");
                 return false;
+            }
 
             var inventory = MyCubeBuilder.BuildComponent.GetBuilderInventory(entity);
             var components = definition.Components;
-            return inventory != null && components != null && components.Length != 0 && inventory.GetItemAmount(components[0].Definition.Id) >= 1;
+            var hasComponent = inventory != null && components != null && components.Length != 0 && inventory.GetItemAmount(components[0].Definition.Id) >= 1;
+            PluginLog.Info($"[MGP] BuilderHoldsFirstComponent: builder={builder} entity={entity.GetType().Name} hasFirstComponent={hasComponent}");
+            return hasComponent;
         }
     }
 }

@@ -36,9 +36,15 @@ namespace MultigridProjectorServer.Patches
             {
                 // Find the multigrid projection, fall back to the default implementation if this projector is not handled by the plugin
                 if (!MultigridProjection.TryFindProjectionByProjector(projector, out var projection))
+                {
+                    PluginLog.Info($"[MGP] CanBuild: projector={projector.EntityId} not managed by MGP, passing through");
                     return true;
+                }
+
+                PluginLog.Info($"[MGP] CanBuild: projector={projector.EntityId} block={projectedBlock.Position} definition={projectedBlock.BlockDefinition.Id.SubtypeName} checkHavok={checkHavokIntersections}");
 
                 __result = projection.CanBuild(projectedBlock, checkHavokIntersections, out var fallback);
+                PluginLog.Info($"[MGP] CanBuild: projector={projector.EntityId} result={__result} fallback={fallback}");
                 return fallback;
             }
             catch (Exception e)

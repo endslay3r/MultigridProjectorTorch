@@ -33,10 +33,20 @@ namespace MultigridProjectorServer.Patches
             {
                 // Find the multigrid projection, fall back to the default implementation if this projector is not handled by the plugin
                 if (!MultigridProjection.TryFindProjectionByProjector(projector, out var projection))
+                {
+                    PluginLog.Info($"[MGP] Build: projector={projector.EntityId} not managed by MGP, passing through");
                     return true;
+                }
+
+                PluginLog.Info($"[MGP] Build: projector={projector.EntityId} block={cubeBlock.CubeGrid.EntityId} position={cubeBlock.Position} owner={owner} builder={builder} requestInstant={requestInstant}");
 
                 if (!projection.TryFindPreviewGrid(cubeBlock.CubeGrid, out var gridIndex))
+                {
+                    PluginLog.Info($"[MGP] Build: projector={projector.EntityId} grid {cubeBlock.CubeGrid.EntityId} not found in preview, refusing");
                     return false;
+                }
+
+                PluginLog.Info($"[MGP] Build: projector={projector.EntityId} setting builtBy=gridIndex={gridIndex}");
 
                 // Deliver the subgrid index via the builtBy field, the owner will be used instead in BuildInternal
                 builtBy = gridIndex;

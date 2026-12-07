@@ -35,9 +35,12 @@ namespace MultigridProjectorServer.Patches
             var detectorSphere = (BoundingSphere)DetectorSphereFieldInfo.GetValue(welder);
             var weldedBlocks = (HashSet<MySlimBlock>)ProjectedBlockFieldInfo.GetValue(welder);
 
+            PluginLog.Info($"[MGP] FindProjectedBlocks: welder={welder.EntityId} detectorSphere={detectorSphere.Center} weldedBlocksCount={weldedBlocks.Count}");
+
             try
             {
                 __result = MultigridProjection.FindProjectedBlocks(welder, detectorSphere, weldedBlocks);
+                PluginLog.Info($"[MGP] FindProjectedBlocks: welder={welder.EntityId} found {__result.Length} projected blocks");
             }
             catch (Exception e)
             {
