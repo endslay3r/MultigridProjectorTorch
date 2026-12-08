@@ -45,6 +45,12 @@ namespace MultigridProjectorServer.Patches
 
                 __result = projection.CanBuild(projectedBlock, checkHavokIntersections, out var fallback);
                 PluginLog.Info($"[MGP] CanBuild: projector={projector.EntityId} result={__result} fallback={fallback}");
+
+                // If MGP says OK, allow the build regardless of fallback.
+                // fallback only matters when MGP rejects the block (e.g. NotConnected).
+                if (__result == BuildCheckResult.OK)
+                    return true;
+
                 return fallback;
             }
             catch (Exception e)
